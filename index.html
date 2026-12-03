@@ -177,7 +177,6 @@ p{margin:0}
 .cb-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .cb-clear{background:none;border:0;color:rgba(251,239,208,.75);font:600 .9rem var(--font-body);text-decoration:underline;cursor:pointer;padding:6px 0}
 .cb-clear:hover{color:var(--cream)}
-.cb-note{font-size:.8rem;color:rgba(251,239,208,.6)}
 .cb-fly{position:fixed;z-index:80;border-radius:50%;overflow:hidden;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .55s cubic-bezier(.5,0,.2,1), opacity .55s ease}
 .cb-fly img{width:100%;height:100%;object-fit:cover;display:block}
 
@@ -242,7 +241,7 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
   .togo .grid{grid-template-columns:1fr}
   .cb-layout{grid-template-columns:1fr}
   .cb-panel{position:sticky;top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;padding:16px 18px;gap:10px;box-shadow:0 -6px 30px rgba(8,27,51,.35)}
-  .cb-panel .eyebrow,.cb-panel .cb-note,.cb-panel .cb-total{display:none}
+  .cb-panel .eyebrow,.cb-panel .cb-total{display:none}
   .cb-status{font-size:1.4rem}
   .cb-msg{min-height:0;font-size:.85rem}
   .cb-actions .btn{padding:10px 20px}
@@ -463,10 +462,9 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
           <p class="cb-msg" id="cbMsg">Toque no + para escolher seus sabores.</p>
           <dl class="cb-total"><dt>Total das 6</dt><dd id="cbTotal">R$ 0,00</dd><dt>7ª pizza</dt><dd class="free">Grátis</dd></dl>
           <div class="cb-actions">
-            <a class="btn btn-orange" id="cbGo" href="https://pedido.anota.ai/loja/domenica-blu" target="_blank" rel="noopener">Pedir na loja</a>
+            <a class="btn btn-orange" id="cbGo" href="https://pedido.anota.ai/loja/domenica-blu" target="_blank" rel="noopener">Finalizar pedido</a>
             <button type="button" class="cb-clear" id="cbClear">Limpar</button>
           </div>
-          <p class="cb-note">O pedido é finalizado na nossa loja online, onde você escolhe os mesmos sabores.</p>
         </aside>
       </div>
     </div>
@@ -771,7 +769,7 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
       panel.classList.toggle('done', n >= LIMIT);
       if (n === 0) msg.textContent = 'Toque no + para escolher seus sabores.';
       else if (n < LIMIT) msg.textContent = 'Falta' + (LIMIT - n > 1 ? 'm ' : ' ') + (LIMIT - n) + ' pizza' + (LIMIT - n > 1 ? 's' : '') + ' para liberar a 7ª de presente.';
-      else msg.textContent = 'Combo completo! A 7ª pizza é por nossa conta. Escolha o sabor dela na loja.';
+      else msg.textContent = 'Combo completo! A 7ª pizza é por nossa conta.';
     }
     function fly(c, target){
       if (noMotion) return;

@@ -1,0 +1,8 @@
+Fotos dos sabores
+
+Coloque aqui as fotos das pizzas com estes nomes (formato .webp):
+  domenica-blu.webp, margherita.webp, linguicinha.webp, pepperoni.webp,
+  abobrinha.webp, shitake.webp, carbonara.webp
+
+Enquanto esta pasta estiver vazia, o site usa as fotos da loja na Anota AI
+(que têm só 200x200 px). Com fotos maiores (ideal: 1000x1000 px), os cards ficam mais nítidos.

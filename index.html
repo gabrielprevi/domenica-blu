@@ -251,7 +251,7 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
 </header>
 
 <main id="topo">
-  <!-- HERO: a pizza se monta conforme a rolagem. Para trocar o vídeo, substitua os quadros em assets/frames/ (mesmos nomes) e ajuste FRAME_COUNT no script. -->
+  <!-- HERO: a pizza sai do congelador e vai ao forno conforme a rolagem. Para trocar o vídeo, substitua os quadros em assets/hero/ (mesmos nomes) e ajuste FRAME_COUNT no script. -->
   <section class="hero" id="hero" aria-label="Uma pizza Domenica Blu sai do congelador, vai ao forno e fica pronta">
     <div class="hero-stage">
       <canvas id="heroCanvas"></canvas>
@@ -484,7 +484,7 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
 (function(){
   /* ---------- Hero: sequência de quadros controlada pela rolagem ---------- */
   var FRAME_COUNT = 118;
-  var FRAME_PATH = function(i){ return 'assets/frames/f_' + String(i+1).padStart(3,'0') + '.webp'; };
+  var FRAME_PATH = function(i){ return 'assets/hero/f_' + String(i+1).padStart(3,'0') + '.webp'; };
   var IMG_W = 1280, IMG_H = 720;
 
   var hero = document.getElementById('hero');

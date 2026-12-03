@@ -88,46 +88,74 @@ p{margin:0}
 .fact b{font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--cream)}
 .fact span{font-size:.9rem;color:rgba(251,239,208,.7)}
 
-/* ---------- Sabores ---------- */
-.sabores{padding-block:clamp(72px,10vw,130px)}
+/* ---------- Títulos de seção ---------- */
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,60px)}
 .sec-head h2{font-size:clamp(2.2rem,5vw,3.8rem);color:var(--navy)}
 .sec-head p{max-width:42ch;color:var(--muted)}
 .sec-head .eyebrow{color:var(--tomato);display:block;margin-bottom:12px}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.pizza{background:#fff8e6;border:1px solid rgba(14,42,74,.1);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;transition:transform .25s ease, box-shadow .25s ease;min-width:0}
-.pizza:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,42,74,.12)}
-.pizza .photo{position:relative;aspect-ratio:1;max-width:100%;border-radius:16px;overflow:hidden;background:var(--navy)}
-.pizza .photo img{width:100%;height:100%;object-fit:cover}
-.pizza .photo .ph{position:absolute;inset:0;display:none;place-items:center;background:radial-gradient(circle at 50% 50%, var(--navy) 0 38%, #133764 38.5% 41%, var(--navy) 41.5%)}
-.pizza .photo .ph span{font-family:var(--font-display);font-size:1.4rem;color:var(--cream);text-align:center;padding:0 20px;line-height:1.1}
-.pizza .photo.noimg img{display:none}
-.pizza .photo.noimg .ph{display:grid}
-.badge{position:absolute;top:12px;left:12px;background:var(--cream);color:var(--navy);font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
-.pizza .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.pizza h3{font-size:1.55rem;color:var(--navy)}
-.price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--navy)}
-.pizza .sauce{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.sauce.red{color:var(--tomato)}
-.sauce.white{color:var(--muted)}
-.sauce.pesto{color:var(--basil)}
-.pizza .desc{font-size:.95rem;color:var(--muted);flex:1}
-.pizza .ing{font-size:.88rem;color:var(--ink);border-top:1px dashed rgba(14,42,74,.2);padding-top:12px}
-.pizza .order{align-self:flex-start;font-weight:700;font-size:.9rem;color:var(--navy);text-decoration:none;border-bottom:2px solid var(--orange);padding-bottom:2px}
-.pizza .order:hover{color:var(--tomato)}
-/* A pizza da casa ocupa destaque */
-.pizza.signature{grid-column:1 / -1;background:var(--navy);color:var(--cream);display:grid;grid-template-columns:minmax(0,.9fr) 1.1fr;gap:clamp(24px,4vw,56px);align-items:center;border:0;padding:clamp(22px,3vw,36px)}
-.pizza.signature .photo{max-width:420px}
-.pizza.signature h3,.pizza.signature .price{color:var(--cream)}
-.pizza.signature h3{font-size:clamp(2rem,3.4vw,2.8rem)}
-.pizza.signature .desc{color:rgba(251,239,208,.8)}
-.pizza.signature .ing{color:var(--cream);border-top-color:rgba(251,239,208,.25)}
-.pizza.signature .order{color:var(--cream)}
-.pizza.signature .sauce{color:#8fd3ae}
-.pizza.signature .body{display:flex;flex-direction:column;gap:14px;min-width:0}
-.pizza.signature .eyebrow{color:var(--orange)}
-.blueberry{display:inline-block;width:10px;height:10px;border-radius:50%;background:#4a5bd6;box-shadow:14px 0 0 #3848b8, 28px 0 0 #5b6de0;margin-right:34px;vertical-align:middle}
-.menu-note{margin-top:28px;font-size:.9rem;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+
+/* ---------- Sabores: carrossel ---------- */
+.fl{--bg:#1b2a6b;--glow:#5b6de0;position:relative;overflow:hidden;color:var(--cream);background:var(--bg);transition:background-color .7s ease;padding-block:clamp(64px,8vw,96px) clamp(40px,5vw,64px);isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.fl::before{content:"";position:absolute;inset:-20%;z-index:-1;background:radial-gradient(ellipse 45% 40% at 50% 48%,var(--glow),transparent 70%);opacity:.55;transition:background .7s ease}
+.fl::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;z-index:-1;background:linear-gradient(transparent,rgba(0,0,0,.35))}
+.fl-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.fl-head .eyebrow{color:var(--orange)}
+.fl-head h2{font-size:clamp(2.2rem,5vw,3.8rem);margin-top:10px}
+.fl-head p{max-width:34ch;color:rgba(251,239,208,.8)}
+.fl-stage{--size:min(30vw,390px);position:relative;height:calc(var(--size) * 1.18);margin-top:clamp(12px,2vw,24px);cursor:grab}
+.fl-stage.dragging{cursor:grabbing}
+.fl-item{position:absolute;left:50%;top:50%;width:var(--size);height:var(--size);margin:calc(var(--size) / -2) 0 0 calc(var(--size) / -2);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease,filter .5s ease;will-change:transform;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fl-stage.dragging .fl-item{transition:none}
+.fl-disc{position:absolute;inset:0}
+.fl-item.on .fl-disc{animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.fl-disc img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none;filter:drop-shadow(0 28px 34px rgba(0,0,0,.5))}
+.fl-disc .ph{position:absolute;inset:0;border-radius:50%;display:none;place-items:center;background:radial-gradient(circle,#d8452c 0 55%,#e9b36a 56% 66%,#a0582a 67%);font-family:var(--font-display);font-size:calc(var(--size) / 6);color:var(--cream)}
+.fl-disc.noimg img{display:none}.fl-disc.noimg .ph{display:grid}
+.fl-shadow{position:absolute;left:12%;right:12%;bottom:-14%;height:14%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),transparent 70%);filter:blur(6px);transition:opacity .5s ease}
+.fl-info{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;min-height:150px}
+.fl-tag{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);min-height:1.2em}
+.fl-name{font-family:var(--font-display);font-weight:800;font-size:clamp(2.2rem,5.5vw,4.2rem);line-height:1;letter-spacing:-.01em}
+.fl-sub{color:rgba(251,239,208,.8);font-size:1rem}
+.fl-sub b{color:var(--cream);font-variant-numeric:tabular-nums}
+.fl-info.swap .fl-name,.fl-info.swap .fl-sub,.fl-info.swap .fl-tag{animation:rise .5s ease}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fl-ctrl{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
+.fl-arrow{width:48px;height:48px;border-radius:50%;border:2px solid rgba(251,239,208,.5);background:transparent;color:var(--cream);font-size:1.3rem;cursor:pointer;transition:background .2s ease,border-color .2s ease}
+.fl-arrow:hover{background:rgba(251,239,208,.12);border-color:var(--cream)}
+.fl-dots{display:flex;gap:8px}
+.fl-dots button{width:9px;height:9px;border-radius:99px;border:0;padding:0;background:rgba(251,239,208,.35);cursor:pointer;transition:width .3s ease,background .3s ease}
+.fl-dots button.on{width:26px;background:var(--cream)}
+.fl-more{margin-top:14px;background:var(--cream);color:var(--navy);border:0;border-radius:999px;padding:12px 24px;font:700 .95rem var(--font-body);cursor:pointer}
+.fl-hint{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(251,239,208,.55);margin-top:10px}
+/* detalhe aberto */
+.fl-detail{position:absolute;top:50%;right:var(--gutter);width:min(420px,40%);transform:translate(30px,-50%);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease;display:flex;flex-direction:column;gap:14px;z-index:3}
+.fl.open .fl-detail{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.fl.open .fl-info,.fl.open .fl-ctrl,.fl.open .fl-hint{opacity:0;pointer-events:none}
+.fl-info,.fl-ctrl,.fl-hint{transition:opacity .35s ease}
+.fl-detail h3{font-size:clamp(2rem,4vw,3.2rem);font-weight:800}
+.fl-detail .base{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.fl-detail .desc{color:rgba(251,239,208,.85);font-size:1.05rem}
+.fl-detail ul{list-style:none;margin:0;padding:14px 0 0;border-top:1px dashed rgba(251,239,208,.3);display:flex;flex-wrap:wrap;gap:8px}
+.fl-detail li{background:rgba(251,239,208,.12);border-radius:99px;padding:6px 12px;font-size:.88rem}
+.fl-detail .row{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:6px}
+.fl-detail .pr{font-family:var(--font-display);font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums}
+.fl-close{position:absolute;top:-56px;right:0;width:44px;height:44px;border-radius:50%;border:2px solid rgba(251,239,208,.5);background:transparent;color:var(--cream);font-size:1.2rem;cursor:pointer}
+.fl-add.added{background:var(--basil);color:var(--cream)}
+.fl-foot{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:28px;font-size:.88rem;color:rgba(251,239,208,.65)}
+@media (max-width:820px){
+  .fl-stage{--size:min(66vw,360px);height:calc(var(--size) * 1.12)}
+  .fl-detail{position:relative;top:auto;right:auto;width:auto;transform:none;max-height:0;overflow:hidden;margin-top:0;padding-inline:var(--gutter)}
+  .fl.open .fl-foot{display:none}
+  .fl.open .fl-detail{transform:none;max-height:900px;margin-top:8px}
+  .fl.open .fl-info,.fl.open .fl-ctrl,.fl.open .fl-hint{display:none}
+  .fl-close{position:static;align-self:flex-end}
+}
+@media (prefers-reduced-motion:reduce){
+  .fl,.fl::before,.fl-item,.fl-detail{transition:none}
+  .fl-item.on .fl-disc{animation:none}
+  .fl-info.swap .fl-name,.fl-info.swap .fl-sub,.fl-info.swap .fl-tag{animation:none}
+}
 
 /* ---------- Combo: monte seu combo ---------- */
 .combo{background:var(--orange);color:var(--navy-deep);padding-block:clamp(64px,9vw,110px)}
@@ -229,7 +257,6 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
 
 /* ---------- Responsivo ---------- */
 @media (max-width:1000px){
-  .menu{grid-template-columns:repeat(2,1fr)}
   .info-grid{grid-template-columns:repeat(2,1fr)}
   .facts{grid-template-columns:repeat(2,1fr)}
 }
@@ -246,19 +273,9 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
   .cb-msg{min-height:0;font-size:.85rem}
   .cb-actions .btn{padding:10px 20px}
   .steps{grid-template-columns:1fr}
-  .pizza.signature{grid-template-columns:1fr}
 }
 @media (max-width:560px){
   body{font-size:16px}
-  .menu{grid-template-columns:1fr}
-  .pizza:not(.signature){display:grid;grid-template-columns:104px minmax(0,1fr);column-gap:16px;row-gap:8px;align-items:start;padding:16px}
-  .pizza:not(.signature) > *{grid-column:2}
-  .pizza:not(.signature) .photo{grid-column:1;grid-row:1 / span 5;border-radius:50%}
-  .pizza:not(.signature) .badge{top:auto;bottom:-2px;left:50%;transform:translateX(-50%);font-size:.56rem;padding:3px 7px;white-space:nowrap}
-  .pizza:not(.signature) .photo{overflow:visible}
-  .pizza:not(.signature) .photo img,.pizza:not(.signature) .photo .ph{border-radius:50%}
-  .pizza h3{font-size:1.3rem}
-  .pizza .photo .ph span{font-size:.78rem;padding:0 8px}
   .info-grid{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr}
   .fact{padding:20px 16px}
@@ -274,7 +291,7 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
   html{scroll-behavior:auto}
   .scroll-cue .line{animation:none}
   .hero-step{transition:none}
-  .btn,.pizza,.cb-card,.cb-bar i,.cb-count{transition:none}
+  .btn,.cb-card,.cb-bar i,.cb-count{transition:none}
   .cb-slots li img{animation:none}
 }
 </style>
@@ -323,85 +340,38 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
     </div>
   </section>
 
-  <section class="sabores" id="sabores">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Cardápio</span>
-          <h2>Nossos sabores</h2>
-        </div>
-        <p>Sete pizzas napolitanas congeladas. Cada uma serve de 1 a 2 pessoas e fica pronta em 8 minutos.</p>
+  <section class="fl" id="sabores" aria-roledescription="carrossel" aria-label="Nossos sabores">
+    <div class="wrap fl-head">
+      <div>
+        <span class="eyebrow">Cardápio</span>
+        <h2>Nossos sabores</h2>
       </div>
-
-      <div class="menu">
-        <article class="pizza signature">
-          <div class="photo"><img loading="lazy" src="assets/pizzas/domenica-blu.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943617122blob.webp" alt="Pizza Domenica Blu"><div class="ph"><span>Domenica Blu</span></div><span class="badge">A da casa</span></div>
-          <div class="body">
-            <span class="eyebrow">Assinatura</span>
-            <div class="row"><h3>Domenica Blu</h3><span class="price">R$ 58,00</span></div>
-            <span class="sauce pesto">Base de pesto</span>
-            <p class="desc">O queijo blu é o protagonista, com o doce do mirtilo e o frescor da ricota. A pizza que dá nome à casa.</p>
-            <p class="ing"><span class="blueberry" aria-hidden="true"></span>Pesto, blue cheese, fior di latte, mirtilo, geleia de mirtilo, ricota fresca, manjericão e erva-doce</p>
-            <a class="order" href="https://pedido.anota.ai/loja/domenica-blu" target="_blank" rel="noopener">Pedir a Domenica Blu</a>
-          </div>
-        </article>
-
-        <article class="pizza">
-          <div class="photo"><img loading="lazy" src="assets/pizzas/margherita.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1762285864269blob.webp" alt="Pizza Margherita"><div class="ph"><span>Margherita</span></div><span class="badge">Mais pedida</span></div>
-          <div class="row"><h3>Margherita</h3><span class="price">R$ 54,00</span></div>
-          <span class="sauce red">Base de tomate</span>
-          <p class="desc">A clássica que nunca sai de moda.</p>
-          <p class="ing">Pelati italiano, fior di latte, manjericão e fio de azeite</p>
-          <a class="order" href="https://pedido.anota.ai/loja/domenica-blu" target="_blank" rel="noopener">Pedir</a>
-        </article>
-
-        <article class="pizza">
-          <div class="photo"><img loading="lazy" src="assets/pizzas/linguicinha.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943667556blob.webp" alt="Pizza Linguicinha"><div class="ph"><span>Linguicinha</span></div><span class="badge">Mais pedida</span></div>
-          <div class="row"><h3>Linguicinha</h3><span class="price">R$ 56,00</span></div>
-          <span class="sauce red">Base de tomate</span>
-          <p class="desc">Um toque rústico e cheio de personalidade.</p>
-          <p class="ing">Pelati italiano, fior di latte, linguicinha artesanal, ervas, alecrim e fio de azeite</p>
-          <a class="order" href="https://pedido.anota.ai/loja/domenica-blu" target="_blank" rel="noopener">Pedir</a>
-        </article>
-
-        <article class="pizza">
-          <div class="photo"><img loading="lazy" src="assets/pizzas/pepperoni.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943779674blob.webp" alt="Pizza Pepperoni"><div class="ph"><span>Pepperoni</span></div></div>
-          <div class="row"><h3>Pepperoni</h3><span class="price">R$ 55,00</span></div>
-          <span class="sauce red">Base de tomate</span>
-          <p class="desc">Intensa e irresistível.</p>
-          <p class="ing">Pelati italiano, fior di latte, pepperoni, orégano e erva-doce</p>
-          <a class="order" href="https://pedido.anota.ai/loja/domenica-blu" target="_blank" rel="noopener">Pedir</a>
-        </article>
-
-        <article class="pizza">
-          <div class="photo"><img loading="lazy" src="assets/pizzas/abobrinha.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943523915blob.webp" alt="Pizza Abobrinha"><div class="ph"><span>Abobrinha</span></div></div>
-          <div class="row"><h3>Abobrinha</h3><span class="price">R$ 55,00</span></div>
-          <span class="sauce red">Base de tomate</span>
-          <p class="desc">Leve, surpreendente e cheia de sabor.</p>
-          <p class="ing">Pelati italiano, fior di latte, abobrinha, toque de gorgonzola e parmesão gratinado</p>
-          <a class="order" href="https://pedido.anota.ai/loja/domenica-blu" target="_blank" rel="noopener">Pedir</a>
-        </article>
-
-        <article class="pizza">
-          <div class="photo"><img loading="lazy" src="assets/pizzas/shitake.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943811782blob.webp" alt="Pizza Shitake"><div class="ph"><span>Shitake</span></div></div>
-          <div class="row"><h3>Shitake</h3><span class="price">R$ 56,00</span></div>
-          <span class="sauce white">Molho branco</span>
-          <p class="desc">Sofisticada, leve e com um sabor incrível.</p>
-          <p class="ing">Molho branco, fior di latte, shitake, gorgonzola, parmesão e alecrim</p>
-          <a class="order" href="https://pedido.anota.ai/loja/domenica-blu" target="_blank" rel="noopener">Pedir</a>
-        </article>
-
-        <article class="pizza">
-          <div class="photo"><img loading="lazy" src="assets/pizzas/carbonara.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943572612blob.webp" alt="Pizza Carbonara"><div class="ph"><span>Carbonara</span></div></div>
-          <div class="row"><h3>Carbonara</h3><span class="price">R$ 57,00</span></div>
-          <span class="sauce white">Molho branco</span>
-          <p class="desc">Inspirada no clássico italiano.</p>
-          <p class="ing">Molho branco, fior di latte, ovo, parmesão e bacon</p>
-          <a class="order" href="https://pedido.anota.ai/loja/domenica-blu" target="_blank" rel="noopener">Pedir</a>
-        </article>
-      </div>
-      <div class="menu-note"><span>Pedidos apenas agendados</span><span>Pedido mínimo de R$ 70,00</span><span>Preços conforme o cardápio da loja</span></div>
+      <p>Sete pizzas napolitanas congeladas. Arraste para o lado para conhecer cada uma.</p>
     </div>
+    <div class="fl-stage" id="flStage"></div>
+    <div class="wrap">
+      <div class="fl-info" id="flInfo" aria-live="polite">
+        <span class="fl-tag" id="flTag"></span>
+        <span class="fl-name" id="flName"></span>
+        <span class="fl-sub" id="flSub"></span>
+        <button type="button" class="fl-more" id="flMore">Ver ingredientes</button>
+      </div>
+      <div class="fl-ctrl">
+        <button type="button" class="fl-arrow" id="flPrev" aria-label="Sabor anterior">‹</button>
+        <div class="fl-dots" id="flDots"></div>
+        <button type="button" class="fl-arrow" id="flNext" aria-label="Próximo sabor">›</button>
+      </div>
+      <p class="fl-hint" style="text-align:center">Arraste ou use as setas</p>
+      <div class="fl-foot"><span>Pedidos apenas agendados</span><span>Pedido mínimo de R$ 70,00</span><span>Serve de 1 a 2 pessoas</span></div>
+    </div>
+    <aside class="fl-detail" id="flDetail" aria-label="Detalhes do sabor">
+      <button type="button" class="fl-close" id="flClose" aria-label="Fechar detalhes">✕</button>
+      <span class="base" id="fdBase"></span>
+      <h3 id="fdName"></h3>
+      <p class="desc" id="fdDesc"></p>
+      <ul id="fdIng"></ul>
+      <div class="row"><span class="pr" id="fdPrice"></span><button type="button" class="btn btn-orange fl-add" id="fdAdd">Adicionar ao combo</button></div>
+    </aside>
   </section>
 
   <section class="combo" id="combo">
@@ -713,7 +683,7 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
   nav.addEventListener('click', function(e){ if (e.target.tagName === 'A'){ nav.classList.remove('open'); toggle.setAttribute('aria-expanded', false); } });
 
   /* ---------- Fotos dos sabores: arquivo local → foto da loja online → ilustração ---------- */
-  document.querySelectorAll('.pizza .photo img, .cb-photo img').forEach(function(img){
+  document.querySelectorAll('.cb-photo img').forEach(function(img){
     function fail(){
       var fb = img.getAttribute('data-fallback');
       if (fb && img.src !== fb){ img.src = fb; img.removeAttribute('data-fallback'); }
@@ -722,6 +692,126 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
     img.addEventListener('error', fail);
     if (img.complete && img.naturalWidth === 0) fail();
   });
+
+  /* ---------- Sabores: carrossel ---------- */
+  (function(){
+    var ANOTA = 'https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-';
+    var F = [
+      {id:'domenica-blu', name:'Domenica Blu', price:58, tag:'A da casa', base:'Base de pesto', a:'1761943617122', bg:'#1d2a6e', glow:'#5b6de0',
+       desc:'O queijo blu é o protagonista, com o doce do mirtilo e o frescor da ricota.', ing:['Pesto','Blue cheese','Fior di latte','Mirtilo','Geleia de mirtilo','Ricota fresca','Manjericão','Erva-doce']},
+      {id:'margherita', name:'Margherita', price:54, tag:'Mais pedida', base:'Base de tomate', a:'1762285864269', bg:'#6e1a10', glow:'#e0452b',
+       desc:'A clássica que nunca sai de moda.', ing:['Pelati italiano','Fior di latte','Manjericão','Fio de azeite']},
+      {id:'linguicinha', name:'Linguicinha', price:56, tag:'Mais pedida', base:'Base de tomate', a:'1761943667556', bg:'#55220f', glow:'#cf6a2e',
+       desc:'Um toque rústico e cheio de personalidade.', ing:['Pelati italiano','Fior di latte','Linguicinha artesanal','Ervas','Alecrim','Fio de azeite']},
+      {id:'pepperoni', name:'Pepperoni', price:55, tag:'', base:'Base de tomate', a:'1761943779674', bg:'#5e0f12', glow:'#d42f33',
+       desc:'Intensa e irresistível.', ing:['Pelati italiano','Fior di latte','Pepperoni','Orégano','Erva-doce']},
+      {id:'abobrinha', name:'Abobrinha', price:55, tag:'', base:'Base de tomate', a:'1761943523915', bg:'#1f4128', glow:'#7fb069',
+       desc:'Leve, surpreendente e cheia de sabor.', ing:['Pelati italiano','Fior di latte','Abobrinha','Gorgonzola','Parmesão gratinado']},
+      {id:'shitake', name:'Shitake', price:56, tag:'', base:'Molho branco', a:'1761943811782', bg:'#33261c', glow:'#b08a5a',
+       desc:'Sofisticada, leve e com um sabor incrível.', ing:['Molho branco','Fior di latte','Shitake','Gorgonzola','Parmesão','Alecrim']},
+      {id:'carbonara', name:'Carbonara', price:57, tag:'', base:'Molho branco', a:'1761943572612', bg:'#4d3812', glow:'#e8b84a',
+       desc:'Inspirada no clássico italiano.', ing:['Molho branco','Fior di latte','Ovo','Parmesão','Bacon']}
+    ];
+    var sec = document.getElementById('sabores'); if (!sec || !sec.classList.contains('fl')) return;
+    var stage = document.getElementById('flStage'), dots = document.getElementById('flDots'), info = document.getElementById('flInfo');
+    var N = F.length, cur = 0, drag = 0;
+    var items = F.map(function(f, i){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'fl-item';
+      b.setAttribute('aria-label', 'Pizza ' + f.name);
+      b.innerHTML = '<span class="fl-shadow"></span><span class="fl-disc"><img alt="" draggable="false" src="assets/pizzas/' + f.id + '.webp"><span class="ph">' + f.name.charAt(0) + '</span></span>';
+      var img = b.querySelector('img'), disc = b.querySelector('.fl-disc'), tried = false;
+      img.addEventListener('error', function(){ if (!tried){ tried = true; img.src = ANOTA + f.a + 'blob.webp'; } else disc.classList.add('noimg'); });
+      b.addEventListener('click', function(){ if (moved) return; if (i === cur) openDetail(); else go(i); });
+      stage.appendChild(b);
+      var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', f.name);
+      d.addEventListener('click', function(){ go(i); }); dots.appendChild(d);
+      return b;
+    });
+    function rel(i, c){ var r = i - c; r = ((r % N) + N) % N; if (r > N / 2) r -= N; return r; }
+    function layout(){
+      var size = items[0].offsetWidth, step = size * (innerWidth < 820 ? 0.95 : 0.86);
+      var pos = cur - drag / step;
+      items.forEach(function(el, i){
+        var r = i - pos; r = ((r % N) + N) % N; if (r > N / 2) r -= N;
+        var a = Math.abs(r), sc = Math.max(.45, 1 - a * .3), x = r * step * (1 - Math.min(a, 2) * .08);
+        var y = a * size * .06, rot = r * -8;
+        el.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + sc + ') rotate(' + rot + 'deg)';
+        el.style.opacity = a > 2.4 ? 0 : (1 - a * .22);
+        el.style.filter = a < .5 ? 'none' : 'brightness(' + (1 - Math.min(a, 2) * .22) + ') blur(' + Math.min(a, 2) * 1.2 + 'px)';
+        el.style.zIndex = 10 - Math.round(a * 2);
+        el.classList.toggle('on', Math.round(a * 10) === 0);
+        el.tabIndex = rel(i, cur) === 0 ? 0 : -1;
+      });
+    }
+    function money(v){ return 'R$ ' + v.toFixed(2).replace('.', ','); }
+    function paint(){
+      var f = F[cur];
+      sec.style.setProperty('--bg', f.bg); sec.style.setProperty('--glow', f.glow);
+      document.getElementById('flTag').textContent = f.tag;
+      document.getElementById('flName').textContent = f.name;
+      document.getElementById('flSub').innerHTML = f.base + ' · <b>' + money(f.price) + '</b>';
+      info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap');
+      [].forEach.call(dots.children, function(d, i){ d.classList.toggle('on', i === cur); });
+      document.getElementById('fdBase').textContent = f.base;
+      document.getElementById('fdName').textContent = f.name;
+      document.getElementById('fdDesc').textContent = f.desc;
+      document.getElementById('fdIng').innerHTML = f.ing.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+      document.getElementById('fdPrice').textContent = money(f.price);
+      var add = document.getElementById('fdAdd'); add.classList.remove('added'); add.textContent = 'Adicionar ao combo';
+    }
+    function go(i){ cur = ((i % N) + N) % N; drag = 0; layout(); paint(); }
+    document.getElementById('flPrev').addEventListener('click', function(){ go(cur - 1); });
+    document.getElementById('flNext').addEventListener('click', function(){ go(cur + 1); });
+    sec.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowLeft'){ go(cur - 1); e.preventDefault(); }
+      else if (e.key === 'ArrowRight'){ go(cur + 1); e.preventDefault(); }
+      else if (e.key === 'Escape') closeDetail();
+    });
+    // arrastar
+    var down = false, sx = 0, sy = 0, moved = false, horizontal = null;
+    stage.addEventListener('pointerdown', function(e){
+      if (sec.classList.contains('open')) return;
+      down = true; moved = false; horizontal = null; sx = e.clientX; sy = e.clientY;
+    });
+    window.addEventListener('pointermove', function(e){
+      if (!down) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (horizontal === null && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) horizontal = Math.abs(dx) > Math.abs(dy);
+      if (!horizontal) return;
+      moved = Math.abs(dx) > 6; drag = dx; stage.classList.add('dragging'); layout();
+    });
+    function end(){
+      if (!down) return; down = false; stage.classList.remove('dragging');
+      if (horizontal){
+        var size = items[0].offsetWidth, step = size * (innerWidth < 820 ? 0.95 : 0.86);
+        var n = Math.round(-drag / step); if (n === 0 && Math.abs(drag) > 40) n = drag < 0 ? 1 : -1;
+        go(cur + n);
+      }
+      setTimeout(function(){ moved = false; }, 0);
+    }
+    window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+    // detalhe
+    function openDetail(){
+      sec.classList.add('open');
+      var el = items[cur], size = el.offsetWidth;
+      if (innerWidth >= 820){
+        el.style.transform = 'translate(' + (-Math.min(innerWidth * .22, 330)) + 'px,0) scale(1.08)';
+        items.forEach(function(o, i){ if (i !== cur){ o.style.opacity = 0; } });
+      } else {
+        items.forEach(function(o, i){ if (i !== cur){ o.style.opacity = 0; } });
+      }
+      document.getElementById('flClose').focus({preventScroll:true});
+    }
+    function closeDetail(){ if (!sec.classList.contains('open')) return; sec.classList.remove('open'); layout(); }
+    document.getElementById('flMore').addEventListener('click', openDetail);
+    document.getElementById('flClose').addEventListener('click', closeDetail);
+    document.getElementById('fdAdd').addEventListener('click', function(){
+      document.dispatchEvent(new CustomEvent('cb:add', {detail:{id:F[cur].id}}));
+      this.classList.add('added'); this.textContent = 'Adicionada ao combo ✓';
+    });
+    window.addEventListener('resize', function(){ if (!sec.classList.contains('open')) layout(); });
+    go(0);
+  })();
 
   /* ---------- Monte seu combo ---------- */
   (function(){
@@ -802,6 +892,11 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
         slots.forEach(function(li){ li.dataset.id = ''; });
       }
       render();
+    });
+    document.addEventListener('cb:add', function(e){
+      if (picks.length >= LIMIT) return;
+      var c = card(e.detail.id); if (!c) return;
+      picks.push(e.detail.id); render();
     });
     document.getElementById('cbClear').addEventListener('click', function(){
       picks = []; slots.forEach(function(li){ li.dataset.id = ''; }); render();

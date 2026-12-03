@@ -37,6 +37,7 @@ a{color:inherit}
 h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-0.01em}
 p{margin:0}
 .wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .eyebrow{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .provisorio{outline:1.5px dashed currentColor;outline-offset:4px;border-radius:4px;opacity:.85}
 .tag-prov{display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--orange);color:var(--navy-deep);margin-left:6px;vertical-align:middle}
@@ -81,17 +82,8 @@ p{margin:0}
 .hero-progress span{display:block;height:100%;width:0;background:var(--cream)}
 
 /* ---------- Manifesto ---------- */
-.manifesto{background:var(--navy);color:var(--cream);padding-block:clamp(72px,11vw,140px)}
-.manifesto .grid{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(32px,6vw,90px);align-items:end}
-.manifesto h1{font-size:clamp(2.6rem,7vw,5.6rem);font-weight:600}
-.manifesto h1 em{font-style:italic;font-weight:400;color:var(--orange)}
-.manifesto .lead{font-size:1.12rem;color:rgba(251,239,208,.82);max-width:36ch}
-.manifesto .lead strong{color:var(--cream)}
-.timer{display:flex;align-items:center;gap:18px;margin-top:28px}
-.timer-dial{width:86px;height:86px;border-radius:50%;border:2px solid var(--orange);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:1.9rem;color:var(--cream);position:relative;flex:none}
-.timer-dial small{position:absolute;bottom:14px;font-family:var(--font-body);font-size:.6rem;letter-spacing:.14em;font-weight:700;color:var(--orange)}
-.timer p{font-size:.95rem;color:rgba(251,239,208,.82);max-width:24ch}
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(251,239,208,.18);margin-top:clamp(56px,8vw,96px);border-radius:18px;overflow:hidden}
+.manifesto{background:var(--navy);color:var(--cream);padding-block:clamp(40px,5vw,72px)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(251,239,208,.18);border-radius:18px;overflow:hidden}
 .fact{background:var(--navy);padding:26px 22px;display:flex;flex-direction:column;gap:6px}
 .fact b{font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--cream)}
 .fact span{font-size:.9rem;color:rgba(251,239,208,.7)}
@@ -205,7 +197,7 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
   .nav.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:18px;background:var(--navy);padding:24px var(--gutter) 30px}
   .menu-toggle{display:block}
   .topbar .btn{display:none}
-  .manifesto .grid,.combo .grid,.togo .grid{grid-template-columns:1fr}
+  .combo .grid,.togo .grid{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .pizza.signature{grid-template-columns:1fr}
 }
@@ -267,16 +259,7 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
 
   <section class="manifesto">
     <div class="wrap">
-      <div class="grid">
-        <h1>A qualquer tempo, <em>em todo lugar.</em></h1>
-        <div>
-          <p class="lead">Pizza napolitana artesanal, feita com <strong>pelati italiano</strong> e <strong>fior di latte</strong>, congelada no ponto certo. Você guarda no freezer e assa quando der vontade.</p>
-          <div class="timer">
-            <div class="timer-dial" aria-hidden="true">8<small>MIN</small></div>
-            <p>Do freezer para a mesa em 8 minutos, com borda aerada e queijo derretido.</p>
-          </div>
-        </div>
-      </div>
+      <h1 class="sr-only">Domenica Blu: pizza napolitana artesanal congelada</h1>
       <div class="facts">
         <div class="fact"><b>Napolitana</b><span>Massa de longa fermentação, borda alta e leve</span></div>
         <div class="fact"><b>Artesanal</b><span>Montada à mão, sabor por sabor</span></div>

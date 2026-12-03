@@ -21,8 +21,7 @@
   --basil:#1f7a55;
   --ink:#0e2a4a;
   --muted:#51627a;
-  --hero-top:#b76d2e;
-  --hero-bottom:#c4936c;
+  --hero-bg:#0c1622;
   --font-display:"Fraunces", "Iowan Old Style", Georgia, serif;
   --font-body:"Manrope", "Segoe UI", system-ui, sans-serif;
   --gutter:clamp(16px, 4vw, 48px);
@@ -64,12 +63,20 @@ p{margin:0}
 .menu-toggle{display:none;background:none;border:0;color:var(--cream);font:inherit;font-weight:700;cursor:pointer;padding:8px}
 
 /* ---------- Hero de rolagem ---------- */
-.hero{position:relative;height:340vh;background:var(--hero-top)}
+.hero{position:relative;height:580vh;background:var(--hero-bg)}
 .hero-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .hero-stage canvas{width:100%;height:100%;display:block}
 .scroll-cue{position:absolute;left:50%;bottom:calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--cream);font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transition:opacity .4s ease;text-shadow:0 1px 8px rgba(0,0,0,.25)}
 .scroll-cue .line{width:2px;height:38px;background:linear-gradient(var(--cream),transparent);animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.hero-steps{position:absolute;left:var(--gutter);bottom:calc(64px + env(safe-area-inset-bottom,0px));margin:0;padding:0;list-style:none;pointer-events:none}
+.hero-step{position:absolute;left:0;bottom:0;width:min(30rem,calc(100vw - 2*var(--gutter)));opacity:0;transform:translateY(14px);transition:opacity .5s ease, transform .5s ease;color:var(--cream);text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.hero-step.on{opacity:1;transform:none}
+.hero-step .n{display:block;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+.hero-step b{display:block;font-family:var(--font-display);font-weight:600;font-size:clamp(1.9rem,4.2vw,3.2rem);line-height:1.05}
+.hero-step span.t{display:block;margin-top:8px;font-size:1rem;max-width:30ch}
+.hero-stage::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(8,27,51,.55));pointer-events:none}
+.hero-steps,.scroll-cue,.hero-progress{z-index:2}
 .hero-progress{position:absolute;left:var(--gutter);right:var(--gutter);bottom:calc(14px + env(safe-area-inset-bottom,0px));height:2px;background:rgba(251,239,208,.25);border-radius:2px;overflow:hidden}
 .hero-progress span{display:block;height:100%;width:0;background:var(--cream)}
 
@@ -221,6 +228,7 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .scroll-cue .line{animation:none}
+  .hero-step{transition:none}
   .btn,.pizza{transition:none}
 }
 </style>
@@ -244,10 +252,15 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
 
 <main id="topo">
   <!-- HERO: a pizza se monta conforme a rolagem. Para trocar o vídeo, substitua os quadros em assets/frames/ (mesmos nomes) e ajuste FRAME_COUNT no script. -->
-  <section class="hero" id="hero" aria-label="Uma pizza Margherita sendo montada: massa, molho de tomate, mussarela, manjericão e azeite">
+  <section class="hero" id="hero" aria-label="Uma pizza Domenica Blu sai do congelador, vai ao forno e fica pronta">
     <div class="hero-stage">
       <canvas id="heroCanvas"></canvas>
-      <div class="scroll-cue" id="scrollCue"><span>Role para montar</span><span class="line"></span></div>
+      <ol class="hero-steps">
+        <li class="hero-step" data-from="0.04" data-to="0.32"><span class="n">Passo 1</span><b>Tire do congelador</b><span class="t">A pizza chega congelada e fica guardada no seu freezer até a hora de comer.</span></li>
+        <li class="hero-step" data-from="0.32" data-to="0.62"><span class="n">Passo 2</span><b>Leve direto ao forno</b><span class="t">Sem descongelar: do freezer para o forno.</span></li>
+        <li class="hero-step" data-from="0.62" data-to="1.01"><span class="n">Passo 3</span><b>Pronta em 8 minutos</b><span class="t">Borda crocante e queijo derretido, como saída da pizzaria.</span></li>
+      </ol>
+      <div class="scroll-cue" id="scrollCue"><span>Role para assar</span><span class="line"></span></div>
       <div class="hero-progress" aria-hidden="true"><span id="heroBar"></span></div>
     </div>
   </section>
@@ -470,17 +483,17 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
 <script>
 (function(){
   /* ---------- Hero: sequência de quadros controlada pela rolagem ---------- */
-  var FRAME_COUNT = 121;
+  var FRAME_COUNT = 118;
   var FRAME_PATH = function(i){ return 'assets/frames/f_' + String(i+1).padStart(3,'0') + '.webp'; };
-  var IMG_W = 1276, IMG_H = 720;
-    var BOTTOM_COLOR = getComputedStyle(document.documentElement).getPropertyValue('--hero-bottom').trim() || '#c4936c';
+  var IMG_W = 1280, IMG_H = 720;
 
   var hero = document.getElementById('hero');
   var canvas = document.getElementById('heroCanvas');
   var ctx = canvas.getContext('2d');
   var bar = document.getElementById('heroBar');
   var cue = document.getElementById('scrollCue');
-  var strip = document.createElement('canvas'); strip.width = 24; strip.height = 1;
+  var blurC = document.createElement('canvas'); blurC.width = 32; blurC.height = 18;
+  var fadeC = document.createElement('canvas');
   var frames = new Array(FRAME_COUNT);
   var loaded = new Array(FRAME_COUNT);
   var current = -1, target = 0, dpr = 1;
@@ -526,27 +539,57 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
       s = Math.max(cw / IMG_W, ch / IMG_H);
     } else {
       // telas verticais: a pizza ocupa a largura e o fundo continua acima e abaixo
-      s = (cw * 1.25) / IMG_W;
+      s = (cw * 1.5) / IMG_W;
     }
     dw = IMG_W * s; dh = IMG_H * s;
     dx = (cw - dw) / 2;
-    dy = ratio >= 1.2 ? (ch - dh) / 2 : (ch - dh) * 0.62;
+    dy = ratio >= 1.2 ? (ch - dh) / 2 : (ch - dh) * 0.5;
     if (dh < ch){
-      // continua o fundo laranja esticando a primeira linha do vídeo para cima
-      strip.getContext('2d').drawImage(img, 0, 0, IMG_W, 6, 0, 0, 24, 1);
+      // celular: o fundo é o próprio quadro, ampliado e desfocado, e o vídeo se funde nele
+      var bctx = blurC.getContext('2d');
+      bctx.imageSmoothingEnabled = true;
+      bctx.drawImage(img, 0, 0, blurC.width, blurC.height);
       ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(strip, 0, 0, 24, 1, dx, 0, dw, dy + 2);
-      ctx.fillStyle = BOTTOM_COLOR; ctx.fillRect(0, dy + dh - 1, cw, ch - dy - dh + 1);
-    }
-    ctx.drawImage(img, dx, dy, dw, dh);
-    if (dh < ch){
-      var f = dh * 0.18;
-      var gb = ctx.createLinearGradient(0, dy + dh - f, 0, dy + dh);
-      gb.addColorStop(0, 'rgba(196,147,108,0)'); gb.addColorStop(1, BOTTOM_COLOR);
-      ctx.fillStyle = gb; ctx.fillRect(0, dy + dh - f, cw, f + 1);
+      var bs = Math.max(cw / blurC.width, ch / blurC.height);
+      var bw = blurC.width * bs, bh = blurC.height * bs;
+      ctx.drawImage(blurC, (cw - bw) / 2, (ch - bh) / 2, bw, bh);
+      ctx.fillStyle = 'rgba(8,27,51,0.35)'; ctx.fillRect(0, 0, cw, ch);
+      if (fadeC.width !== Math.round(dw) || fadeC.height !== Math.round(dh)){ fadeC.width = Math.round(dw); fadeC.height = Math.round(dh); }
+      var fctx = fadeC.getContext('2d');
+      fctx.globalCompositeOperation = 'source-over';
+      fctx.clearRect(0, 0, fadeC.width, fadeC.height);
+      fctx.drawImage(img, 0, 0, fadeC.width, fadeC.height);
+      fctx.globalCompositeOperation = 'destination-in';
+      var g = fctx.createLinearGradient(0, 0, 0, fadeC.height);
+      g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.14, '#000'); g.addColorStop(0.86, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      fctx.fillStyle = g; fctx.fillRect(0, 0, fadeC.width, fadeC.height);
+      ctx.drawImage(fadeC, dx, dy);
+    } else {
+      ctx.drawImage(img, dx, dy, dw, dh);
     }
   }
 
+  /* Ritmo da rolagem: cada etapa ganha um trecho da rolagem proporcional ao que precisa ser entendido.
+     [fração da rolagem, quadro do vídeo] — quadros: 0–25 congelador, 25–36 giro até o forno, 36–60 pizza entra no forno, 60–117 assando */
+  var PACE = [[0, 0], [0.30, 25], [0.40, 36], [0.62, 60], [1, FRAME_COUNT - 1]];
+  function frameAt(p){
+    for (var i = 1; i < PACE.length; i++){
+      if (p <= PACE[i][0]){
+        var a = PACE[i-1], b = PACE[i], t = (p - a[0]) / (b[0] - a[0]);
+        return a[1] + (b[1] - a[1]) * t;
+      }
+    }
+    return FRAME_COUNT - 1;
+  }
+  var STEPS = [].slice.call(document.querySelectorAll('.hero-step'));
+  var smooth = 0, goal = 0, running = false;
+  function tick(){
+    smooth += (goal - smooth) * 0.12;
+    if (Math.abs(goal - smooth) < 0.05) smooth = goal;
+    var f = Math.round(smooth);
+    if (f !== target){ target = f; draw(false); }
+    if (smooth !== goal) requestAnimationFrame(tick); else running = false;
+  }
   var ticking = false;
   function onScroll(){
     if (ticking) return;
@@ -556,13 +599,19 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
       var rect = hero.getBoundingClientRect();
       var total = hero.offsetHeight - window.innerHeight;
       var p = Math.min(1, Math.max(0, -rect.top / total));
-      target = Math.round(p * (FRAME_COUNT - 1));
-      draw(false);
+      goal = frameAt(p);
+      if (reduceMotion){ smooth = goal; target = Math.round(goal); draw(false); }
+      else if (!running){ running = true; requestAnimationFrame(tick); }
       bar.style.width = (p * 100) + '%';
       cue.style.opacity = p > 0.03 ? 0 : 1;
+      STEPS.forEach(function(el){
+        var on = p >= parseFloat(el.dataset.from) && p < parseFloat(el.dataset.to);
+        el.classList.toggle('on', on);
+      });
       topbar.classList.toggle('solid', rect.bottom <= 80);
     });
   }
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Cabeçalho e menu ---------- */
   var topbar = document.getElementById('topbar');

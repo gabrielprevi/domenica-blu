@@ -129,15 +129,57 @@ p{margin:0}
 .blueberry{display:inline-block;width:10px;height:10px;border-radius:50%;background:#4a5bd6;box-shadow:14px 0 0 #3848b8, 28px 0 0 #5b6de0;margin-right:34px;vertical-align:middle}
 .menu-note{margin-top:28px;font-size:.9rem;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
 
-/* ---------- Combo ---------- */
-.combo{background:var(--orange);color:var(--navy-deep);padding-block:clamp(64px,9vw,110px);overflow:hidden;position:relative}
-.combo .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.combo h2{font-size:clamp(2.4rem,6vw,4.6rem);font-weight:800}
-.combo p{font-size:1.1rem;max-width:36ch;margin-top:18px}
-.boxes{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end}
-.boxes i{aspect-ratio:1;max-width:100%;border-radius:50%;background:var(--navy);display:grid;place-items:center;color:var(--cream);font-style:normal;font-family:var(--font-display);font-weight:600;font-size:clamp(.8rem,1.6vw,1.1rem);box-shadow:inset 0 0 0 4px #133764}
-.boxes i.free{background:var(--cream);color:var(--tomato);box-shadow:inset 0 0 0 4px var(--tomato);transform:scale(1.18) rotate(-8deg)}
-.boxes-caption{margin-top:18px;font-size:.85rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+/* ---------- Combo: monte seu combo ---------- */
+.combo{background:var(--orange);color:var(--navy-deep);padding-block:clamp(64px,9vw,110px)}
+.cb-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.cb-head h2{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;margin-top:10px}
+.cb-head p{max-width:34ch;font-size:1.08rem}
+.cb-layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:start}
+.cb-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.cb-card{background:var(--cream);border-radius:20px;padding:16px 14px 14px;display:flex;flex-direction:column;align-items:center;gap:10px;border:2px solid transparent;transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;min-width:0}
+.cb-card.sel{border-color:var(--navy);box-shadow:0 10px 24px rgba(8,27,51,.18)}
+.cb-card.bump{transform:scale(1.03)}
+.cb-photo{position:relative;width:112px;height:112px;max-width:100%;flex:none}
+.cb-photo img{width:100%;height:100%;object-fit:cover;border-radius:50%;box-shadow:0 8px 18px rgba(8,27,51,.25)}
+.cb-photo .ph{display:none;position:absolute;inset:0;border-radius:50%;background:var(--navy);color:var(--cream);font-family:var(--font-display);font-size:2.4rem;place-items:center}
+.cb-photo.noimg img{display:none}.cb-photo.noimg .ph{display:grid}
+.cb-tag{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);background:var(--navy);color:var(--cream);font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:99px;white-space:nowrap;z-index:1}
+.cb-count{position:absolute;top:-4px;right:-4px;min-width:30px;height:30px;padding:0 6px;border-radius:99px;background:var(--tomato);color:var(--cream);font-weight:800;font-size:.9rem;display:grid;place-items:center;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1);font-variant-numeric:tabular-nums}
+.cb-card.sel .cb-count{transform:scale(1)}
+.cb-info{text-align:center;display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.cb-info b{font-family:var(--font-display);font-weight:600;font-size:1.15rem;color:var(--navy)}
+.cb-price{font-size:.88rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cb-qty{display:flex;align-items:center;gap:12px}
+.cb-qty button{width:38px;height:38px;border-radius:50%;border:2px solid var(--navy);background:transparent;color:var(--navy);font:700 1.2rem/1 var(--font-body);cursor:pointer;transition:background .15s ease, color .15s ease, opacity .15s ease}
+.cb-qty .cb-plus{background:var(--navy);color:var(--cream)}
+.cb-qty button:hover:not(:disabled){transform:translateY(-1px)}
+.cb-qty button:disabled{opacity:.3;cursor:not-allowed}
+.cb-qty output{min-width:1.2em;text-align:center;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.cb-panel{background:var(--navy);color:var(--cream);border-radius:26px;padding:clamp(24px,3vw,36px);position:sticky;top:96px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.cb-panel .eyebrow{color:var(--orange)}
+.cb-status{font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:600;line-height:1.05}
+.cb-status b{font-weight:800;color:var(--orange)}
+.cb-bar{height:10px;border-radius:99px;background:rgba(251,239,208,.18);overflow:hidden}
+.cb-bar i{display:block;height:100%;width:0;background:var(--orange);border-radius:99px;transition:width .35s ease}
+.cb-slots{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.cb-slots li{aspect-ratio:1;max-width:100%;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(251,239,208,.3);overflow:hidden;position:relative}
+.cb-slots li img{width:100%;height:100%;object-fit:cover;display:block;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.cb-slots li .ph{position:absolute;inset:0;display:grid;place-items:center;background:#16406e;font-family:var(--font-display);color:var(--cream)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.cb-slots .cb-free{box-shadow:inset 0 0 0 2px var(--orange);display:grid;place-items:center;color:var(--orange);font-weight:800;font-size:.85rem;transition:background .3s ease, color .3s ease, transform .3s ease}
+.cb-panel.done .cb-free{background:var(--orange);color:var(--navy-deep);transform:scale(1.15) rotate(-8deg);box-shadow:0 0 0 4px rgba(242,138,34,.35)}
+.cb-msg{font-size:.98rem;color:rgba(251,239,208,.85);min-height:3em}
+.cb-panel.done .cb-msg{color:var(--cream);font-weight:700}
+.cb-total{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0;padding-top:14px;border-top:1px dashed rgba(251,239,208,.25);font-size:.95rem}
+.cb-total dt{color:rgba(251,239,208,.75)}
+.cb-total dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.cb-total dd.free{color:var(--orange)}
+.cb-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.cb-clear{background:none;border:0;color:rgba(251,239,208,.75);font:600 .9rem var(--font-body);text-decoration:underline;cursor:pointer;padding:6px 0}
+.cb-clear:hover{color:var(--cream)}
+.cb-note{font-size:.8rem;color:rgba(251,239,208,.6)}
+.cb-fly{position:fixed;z-index:80;border-radius:50%;overflow:hidden;pointer-events:none;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .55s cubic-bezier(.5,0,.2,1), opacity .55s ease}
+.cb-fly img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* ---------- Como funciona ---------- */
 .how{padding-block:clamp(72px,10vw,130px)}
@@ -197,7 +239,13 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
   .nav.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;gap:18px;background:var(--navy);padding:24px var(--gutter) 30px}
   .menu-toggle{display:block}
   .topbar .btn{display:none}
-  .combo .grid,.togo .grid{grid-template-columns:1fr}
+  .togo .grid{grid-template-columns:1fr}
+  .cb-layout{grid-template-columns:1fr}
+  .cb-panel{position:sticky;top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:5;padding:16px 18px;gap:10px;box-shadow:0 -6px 30px rgba(8,27,51,.35)}
+  .cb-panel .eyebrow,.cb-panel .cb-note,.cb-panel .cb-total{display:none}
+  .cb-status{font-size:1.4rem}
+  .cb-msg{min-height:0;font-size:.85rem}
+  .cb-actions .btn{padding:10px 20px}
   .steps{grid-template-columns:1fr}
   .pizza.signature{grid-template-columns:1fr}
 }
@@ -215,13 +263,20 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
   .info-grid{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr}
   .fact{padding:20px 16px}
-  .boxes{gap:6px}
+  .cb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cb-card:first-child{grid-column:1 / -1;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;row-gap:8px;align-items:center;justify-items:start;padding:14px 16px}
+  .cb-card:first-child .cb-photo{grid-row:1 / span 2}
+  .cb-card:first-child .cb-info{text-align:left;margin:0}
+  .cb-card{padding:14px 8px 12px}
+  .cb-photo{width:92px;height:92px}
+  .cb-slots{gap:5px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .scroll-cue .line{animation:none}
   .hero-step{transition:none}
-  .btn,.pizza{transition:none}
+  .btn,.pizza,.cb-card,.cb-bar i,.cb-count{transition:none}
+  .cb-slots li img{animation:none}
 }
 </style>
 </head>
@@ -351,16 +406,68 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
   </section>
 
   <section class="combo" id="combo">
-    <div class="wrap grid">
-      <div>
-        <span class="eyebrow">Combo</span>
-        <h2>Peça 6 pizzas e ganhe +1</h2>
-        <p>Escolha seis sabores e a sétima é por nossa conta. Dá para abastecer o freezer da semana inteira.</p>
-        <a class="btn btn-navy" style="margin-top:28px" href="https://pedido.anota.ai/loja/domenica-blu" target="_blank" rel="noopener">Montar meu combo</a>
+    <div class="wrap">
+      <div class="cb-head">
+        <div>
+          <span class="eyebrow">Combo 6+1</span>
+          <h2>Monte seu combo</h2>
+        </div>
+        <p>Escolha 6 pizzas e a 7ª é por nossa conta. Pode repetir sabor à vontade.</p>
       </div>
-      <div>
-        <div class="boxes" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i class="free">+1</i></div>
-        <p class="boxes-caption">6 pizzas pagas, 1 de presente</p>
+      <div class="cb-layout">
+        <ul class="cb-grid" id="cbGrid">
+        <li class="cb-card" data-id="domenica-blu" data-name="Domenica Blu" data-price="58">
+          <div class="cb-photo"><span class="cb-tag">A da casa</span><img loading="lazy" src="assets/pizzas/domenica-blu.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943617122blob.webp" alt="Pizza Domenica Blu"><span class="ph">D</span><span class="cb-count" aria-hidden="true">0</span></div>
+          <div class="cb-info"><b>Domenica Blu</b><span class="cb-price">R$ 58,00</span></div>
+          <div class="cb-qty"><button type="button" class="cb-minus" aria-label="Remover uma Domenica Blu">−</button><output aria-live="polite">0</output><button type="button" class="cb-plus" aria-label="Adicionar uma Domenica Blu">+</button></div>
+        </li>
+        <li class="cb-card" data-id="margherita" data-name="Margherita" data-price="54">
+          <div class="cb-photo"><span class="cb-tag">Mais pedida</span><img loading="lazy" src="assets/pizzas/margherita.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1762285864269blob.webp" alt="Pizza Margherita"><span class="ph">M</span><span class="cb-count" aria-hidden="true">0</span></div>
+          <div class="cb-info"><b>Margherita</b><span class="cb-price">R$ 54,00</span></div>
+          <div class="cb-qty"><button type="button" class="cb-minus" aria-label="Remover uma Margherita">−</button><output aria-live="polite">0</output><button type="button" class="cb-plus" aria-label="Adicionar uma Margherita">+</button></div>
+        </li>
+        <li class="cb-card" data-id="linguicinha" data-name="Linguicinha" data-price="56">
+          <div class="cb-photo"><span class="cb-tag">Mais pedida</span><img loading="lazy" src="assets/pizzas/linguicinha.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943667556blob.webp" alt="Pizza Linguicinha"><span class="ph">L</span><span class="cb-count" aria-hidden="true">0</span></div>
+          <div class="cb-info"><b>Linguicinha</b><span class="cb-price">R$ 56,00</span></div>
+          <div class="cb-qty"><button type="button" class="cb-minus" aria-label="Remover uma Linguicinha">−</button><output aria-live="polite">0</output><button type="button" class="cb-plus" aria-label="Adicionar uma Linguicinha">+</button></div>
+        </li>
+        <li class="cb-card" data-id="pepperoni" data-name="Pepperoni" data-price="55">
+          <div class="cb-photo"><img loading="lazy" src="assets/pizzas/pepperoni.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943779674blob.webp" alt="Pizza Pepperoni"><span class="ph">P</span><span class="cb-count" aria-hidden="true">0</span></div>
+          <div class="cb-info"><b>Pepperoni</b><span class="cb-price">R$ 55,00</span></div>
+          <div class="cb-qty"><button type="button" class="cb-minus" aria-label="Remover uma Pepperoni">−</button><output aria-live="polite">0</output><button type="button" class="cb-plus" aria-label="Adicionar uma Pepperoni">+</button></div>
+        </li>
+        <li class="cb-card" data-id="abobrinha" data-name="Abobrinha" data-price="55">
+          <div class="cb-photo"><img loading="lazy" src="assets/pizzas/abobrinha.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943523915blob.webp" alt="Pizza Abobrinha"><span class="ph">A</span><span class="cb-count" aria-hidden="true">0</span></div>
+          <div class="cb-info"><b>Abobrinha</b><span class="cb-price">R$ 55,00</span></div>
+          <div class="cb-qty"><button type="button" class="cb-minus" aria-label="Remover uma Abobrinha">−</button><output aria-live="polite">0</output><button type="button" class="cb-plus" aria-label="Adicionar uma Abobrinha">+</button></div>
+        </li>
+        <li class="cb-card" data-id="shitake" data-name="Shitake" data-price="56">
+          <div class="cb-photo"><img loading="lazy" src="assets/pizzas/shitake.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943811782blob.webp" alt="Pizza Shitake"><span class="ph">S</span><span class="cb-count" aria-hidden="true">0</span></div>
+          <div class="cb-info"><b>Shitake</b><span class="cb-price">R$ 56,00</span></div>
+          <div class="cb-qty"><button type="button" class="cb-minus" aria-label="Remover uma Shitake">−</button><output aria-live="polite">0</output><button type="button" class="cb-plus" aria-label="Adicionar uma Shitake">+</button></div>
+        </li>
+        <li class="cb-card" data-id="carbonara" data-name="Carbonara" data-price="57">
+          <div class="cb-photo"><img loading="lazy" src="assets/pizzas/carbonara.webp" data-fallback="https://client-assets.anota.ai/produtos/68fb7e24eb0c441f01cae89e/-1761943572612blob.webp" alt="Pizza Carbonara"><span class="ph">C</span><span class="cb-count" aria-hidden="true">0</span></div>
+          <div class="cb-info"><b>Carbonara</b><span class="cb-price">R$ 57,00</span></div>
+          <div class="cb-qty"><button type="button" class="cb-minus" aria-label="Remover uma Carbonara">−</button><output aria-live="polite">0</output><button type="button" class="cb-plus" aria-label="Adicionar uma Carbonara">+</button></div>
+        </li>
+        </ul>
+        <aside class="cb-panel" id="cbPanel" aria-label="Seu combo">
+          <span class="eyebrow">Seu combo</span>
+          <p class="cb-status" id="cbStatus"><b id="cbN">0</b> de 6 escolhidas</p>
+          <div class="cb-bar" aria-hidden="true"><i id="cbBar"></i></div>
+          <ol class="cb-slots" id="cbSlots" aria-hidden="true">
+            <li></li><li></li><li></li><li></li><li></li><li></li>
+            <li class="cb-free"><span>+1</span></li>
+          </ol>
+          <p class="cb-msg" id="cbMsg">Toque no + para escolher seus sabores.</p>
+          <dl class="cb-total"><dt>Total das 6</dt><dd id="cbTotal">R$ 0,00</dd><dt>7ª pizza</dt><dd class="free">Grátis</dd></dl>
+          <div class="cb-actions">
+            <a class="btn btn-orange" id="cbGo" href="https://pedido.anota.ai/loja/domenica-blu" target="_blank" rel="noopener">Pedir na loja</a>
+            <button type="button" class="cb-clear" id="cbClear">Limpar</button>
+          </div>
+          <p class="cb-note">O pedido é finalizado na nossa loja online, onde você escolhe os mesmos sabores.</p>
+        </aside>
       </div>
     </div>
   </section>
@@ -608,7 +715,7 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
   nav.addEventListener('click', function(e){ if (e.target.tagName === 'A'){ nav.classList.remove('open'); toggle.setAttribute('aria-expanded', false); } });
 
   /* ---------- Fotos dos sabores: arquivo local → foto da loja online → ilustração ---------- */
-  document.querySelectorAll('.pizza .photo img').forEach(function(img){
+  document.querySelectorAll('.pizza .photo img, .cb-photo img').forEach(function(img){
     function fail(){
       var fb = img.getAttribute('data-fallback');
       if (fb && img.src !== fb){ img.src = fb; img.removeAttribute('data-fallback'); }
@@ -617,6 +724,92 @@ footer small{display:block;margin-top:32px;color:rgba(251,239,208,.55);font-size
     img.addEventListener('error', fail);
     if (img.complete && img.naturalWidth === 0) fail();
   });
+
+  /* ---------- Monte seu combo ---------- */
+  (function(){
+    var LIMIT = 6;
+    var grid = document.getElementById('cbGrid');
+    if (!grid) return;
+    var cards = [].slice.call(grid.querySelectorAll('.cb-card'));
+    var panel = document.getElementById('cbPanel');
+    var slots = [].slice.call(document.querySelectorAll('#cbSlots li:not(.cb-free)'));
+    var nEl = document.getElementById('cbN'), bar = document.getElementById('cbBar');
+    var msg = document.getElementById('cbMsg'), totalEl = document.getElementById('cbTotal');
+    var picks = []; // ordem das escolhas: ids
+    var noMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function card(id){ for (var i = 0; i < cards.length; i++) if (cards[i].dataset.id === id) return cards[i]; }
+    function money(v){ return 'R$ ' + v.toFixed(2).replace('.', ','); }
+    function photoOf(c){
+      var img = c.querySelector('.cb-photo img');
+      return (img && img.naturalWidth > 0) ? img.currentSrc || img.src : null;
+    }
+    function fillSlot(li, c){
+      li.innerHTML = '';
+      var src = photoOf(c);
+      if (src){ var im = new Image(); im.src = src; im.alt = ''; li.appendChild(im); }
+      else { var ph = document.createElement('span'); ph.className = 'ph'; ph.textContent = c.dataset.name.charAt(0); li.appendChild(ph); }
+    }
+    function render(){
+      var n = picks.length, total = 0;
+      cards.forEach(function(c){
+        var q = picks.filter(function(id){ return id === c.dataset.id; }).length;
+        c.querySelector('output').textContent = q;
+        c.querySelector('.cb-count').textContent = q;
+        c.classList.toggle('sel', q > 0);
+        c.querySelector('.cb-minus').disabled = q === 0;
+        c.querySelector('.cb-plus').disabled = n >= LIMIT;
+        total += q * parseFloat(c.dataset.price);
+      });
+      slots.forEach(function(li, i){
+        var id = picks[i];
+        if (!id){ li.innerHTML = ''; li.dataset.id = ''; return; }
+        if (li.dataset.id !== id){ li.dataset.id = id; fillSlot(li, card(id)); }
+      });
+      nEl.textContent = n;
+      bar.style.width = (n / LIMIT * 100) + '%';
+      totalEl.textContent = money(total);
+      panel.classList.toggle('done', n >= LIMIT);
+      if (n === 0) msg.textContent = 'Toque no + para escolher seus sabores.';
+      else if (n < LIMIT) msg.textContent = 'Falta' + (LIMIT - n > 1 ? 'm ' : ' ') + (LIMIT - n) + ' pizza' + (LIMIT - n > 1 ? 's' : '') + ' para liberar a 7ª de presente.';
+      else msg.textContent = 'Combo completo! A 7ª pizza é por nossa conta. Escolha o sabor dela na loja.';
+    }
+    function fly(c, target){
+      if (noMotion) return;
+      var src = photoOf(c); if (!src || !target) return;
+      var from = c.querySelector('.cb-photo').getBoundingClientRect(), to = target.getBoundingClientRect();
+      if (to.bottom < 0 || to.top > innerHeight) return;
+      var el = document.createElement('div'); el.className = 'cb-fly';
+      el.style.left = from.left + 'px'; el.style.top = from.top + 'px';
+      el.style.width = from.width + 'px'; el.style.height = from.height + 'px';
+      var im = new Image(); im.src = src; im.alt = ''; el.appendChild(im);
+      document.body.appendChild(el);
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        var s = to.width / from.width;
+        el.style.transform = 'translate(' + (to.left - from.left) + 'px,' + (to.top - from.top) + 'px) scale(' + s + ')';
+        el.style.transformOrigin = '0 0';
+        el.style.opacity = '.4';
+      }); });
+      setTimeout(function(){ el.remove(); }, 600);
+    }
+    grid.addEventListener('click', function(e){
+      var btn = e.target.closest('button'); if (!btn) return;
+      var c = btn.closest('.cb-card'), id = c.dataset.id;
+      if (btn.classList.contains('cb-plus') && picks.length < LIMIT){
+        var target = slots[picks.length];
+        fly(c, target);
+        picks.push(id);
+        c.classList.add('bump'); setTimeout(function(){ c.classList.remove('bump'); }, 180);
+      } else if (btn.classList.contains('cb-minus')){
+        var i = picks.lastIndexOf(id); if (i > -1) picks.splice(i, 1);
+        slots.forEach(function(li){ li.dataset.id = ''; });
+      }
+      render();
+    });
+    document.getElementById('cbClear').addEventListener('click', function(){
+      picks = []; slots.forEach(function(li){ li.dataset.id = ''; }); render();
+    });
+    render();
+  })();
 
   window.addEventListener('scroll', onScroll, {passive:true});
   window.addEventListener('resize', function(){ resize(); onScroll(); });

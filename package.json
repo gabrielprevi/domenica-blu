@@ -1,0 +1,13 @@
+{
+  "name": "domenica-blu",
+  "private": true,
+  "description": "Site da Domenica Blu",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/montar-publicacao.mjs",
+    "dev": "python3 -m http.server 5500 --bind 127.0.0.1"
+  }
+}

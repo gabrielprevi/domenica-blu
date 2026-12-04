@@ -4,3 +4,13 @@ desktop.ini
 
 # Imagens de trabalho geradas nas conversas com o Claude (não fazem parte do site)
 Claude outputs/
+
+# Pasta montada pelo npm run build (o que vai para o ar); é gerada, não vai para o git
+dist/
+
+# Dependências e segredos (chaves das plataformas ficam só no .env local)
+node_modules/
+.env
+.env.*
+!.env.example
+.claude/settings.local.json

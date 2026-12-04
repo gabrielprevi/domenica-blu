@@ -1,0 +1,30 @@
+/* Estilo das páginas legais (privacidade, termos, trocas). Mesmas fontes e cores do site. */
+@font-face{font-family:"Fraunces";font-style:normal;font-weight:400 800;font-display:swap;src:url("fonts/fraunces-latin.woff2") format("woff2")}
+@font-face{font-family:"Manrope";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/manrope-latin.woff2") format("woff2")}
+:root{--navy:#0e2a4a;--navy-deep:#081b33;--cream:#fbefd0;--paper:#fdf7e8;--muted:#4a5a70;--line:rgba(14,42,74,.15);--orange:#f28a22}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--navy);font-family:"Manrope","Segoe UI",system-ui,sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--cream);color:var(--navy);padding:10px 16px;border-radius:8px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+.bar{background:var(--navy);color:var(--cream)}
+.bar .in{max-width:760px;margin:0 auto;padding:18px max(20px,env(safe-area-inset-left,0px));display:flex;justify-content:space-between;align-items:center;gap:16px}
+.logo{font-family:"Fraunces",Georgia,serif;text-decoration:none;color:var(--cream);font-size:1.35rem;font-weight:700;letter-spacing:.02em}
+.bar a.back{color:var(--cream);font-weight:700;font-size:.92rem}
+main{max-width:760px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-left,0px)) 72px}
+h1,h2{font-family:"Fraunces",Georgia,serif;font-weight:600;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(2rem,5vw,2.8rem);margin:0 0 8px}
+h2{font-size:1.35rem;margin:40px 0 10px}
+p,li{max-width:68ch}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px;margin:0 0 14px}
+li{margin-bottom:6px}
+.updated{color:var(--muted);font-size:.9rem;margin-bottom:32px}
+.summary{border-left:3px solid var(--navy);padding:4px 0 4px 18px;margin:0 0 32px}
+.pendente{outline:1.5px dashed currentColor;outline-offset:2px;border-radius:3px;padding:0 3px;background:rgba(242,138,34,.18)}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:8px 0 18px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:700}
+.table-wrap{overflow-x:auto}
+footer{border-top:1px solid var(--line);max-width:760px;margin:0 auto;padding:24px max(20px,env(safe-area-inset-left,0px)) 48px;font-size:.88rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px}
